@@ -1,0 +1,302 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #1a2a6c, #2a4b8d);
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Paisaje completo */
+.landscape {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Cielo con animación día/noche */
+.sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    background: linear-gradient(to bottom, #1a2a6c, #2a4b8d, #4a7bb5);
+    animation: skyAnimation 30s infinite alternate;
+    z-index: 1;
+}
+
+@keyframes skyAnimation {
+    0% {
+        background: linear-gradient(to bottom, #1a2a6c, #2a4b8d, #4a7bb5);
+    }
+    100% {
+        background: linear-gradient(to bottom, #0a0a2a, #1a1a4a, #2a2a6c);
+    }
+}
+
+/* Sol/Luna con animación y efecto hover */
+.sun-moon {
+    position: absolute;
+    top: 50px;
+    right: 100px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #ffcc00;
+    box-shadow: 0 0 40px #ff9900, 0 0 80px #ff6600;
+    animation: sunMoonAnimation 30s infinite alternate;
+    z-index: 2;
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+/* PRIMER EFECTO HOVER: El sol brilla más */
+.sun-moon:hover {
+    transform: scale(1.3);
+    box-shadow: 0 0 60px #ff9900, 0 0 120px #ff6600, 0 0 180px #ff3300;
+    background: #ffdd44;
+}
+
+@keyframes sunMoonAnimation {
+    0% {
+        background: #ffcc00;
+        box-shadow: 0 0 40px #ff9900, 0 0 80px #ff6600;
+        transform: translateY(0);
+    }
+    100% {
+        background: #f0f0f0;
+        box-shadow: 0 0 30px #e0e0e0, 0 0 60px #c0c0c0;
+        transform: translateY(300px);
+    }
+}
+
+/* Estrellas */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: starsAnimation 30s infinite alternate;
+    z-index: 1;
+}
+
+@keyframes starsAnimation {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+/* Nubes con animación */
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    filter: blur(3px);
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+
+.cloud-1 {
+    width: 120px;
+    height: 60px;
+    top: 100px;
+    left: 150px;
+    animation: cloudFloat 40s infinite linear;
+}
+
+.cloud-2 {
+    width: 180px;
+    height: 80px;
+    top: 180px;
+    left: 400px;
+    animation: cloudFloat 50s infinite linear;
+}
+
+.cloud-3 {
+    width: 100px;
+    height: 50px;
+    top: 80px;
+    left: 700px;
+    animation: cloudFloat 45s infinite linear;
+}
+
+@keyframes cloudFloat {
+    0% { transform: translateX(-100px); }
+    100% { transform: translateX(1100px); }
+}
+
+/* MASA DEL ILLIMANI - 4 MONTANAS TRIANGULARES SOLAPADAS */
+.illimani-massif {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    z-index: 7; /* mayor que mountain-base para que las cimas queden visibles */
+}
+
+/* Picos principales - FORMA TRIANGULAR Y SIN ESPACIOS (ajustados) */
+.peak {
+    position: absolute;
+    bottom: 0;
+    background: #432304; /* aclarado ligeramente */
+    transition: all 0.35s ease;
+    cursor: pointer;
+    border-radius: 0;
+    box-shadow: inset 0 -20px 40px rgba(0,0,0,0.08);
+}
+
+/* HOVER ligero */
+.peak:hover {
+    filter: brightness(1.18);
+    transform: translateY(-4px);
+}
+
+/* Ajustes para que las montañas estén pegadas/solapadas sin espacios */
+.peak-1 {
+    width: 32%;
+    height: 440px;
+    left: -2%;
+    clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+    z-index: 3;
+}
+.peak-2 {
+    width: 32%;
+    height: 520px;
+    left: 22%;
+    clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+    z-index: 4;
+}
+.peak-3 {
+    width: 32%;
+    height: 420px;
+    left: 46%;
+    clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+    z-index: 3;
+}
+.peak-4 {
+    width: 32%;
+    height: 360px;
+    left: 70%;
+    clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+    z-index: 2;
+}
+
+/* Nieve en los picos - forma triangular (relativa a cada pico) */
+.snow-cap {
+    position: absolute;
+    background: #f8f8ff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    transition: all 0.35s ease;
+    border-radius: 0;
+    z-index: 6;
+    mix-blend-mode: screen;
+}
+
+.snow-1 {
+    width: 60%;
+    height: 110px;
+    top: 0;
+    left: 20%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+.snow-2 {
+    width: 62%;
+    height: 130px;
+    top: 0;
+    left: 19%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+.snow-3 {
+    width: 60%;
+    height: 100px;
+    top: 0;
+    left: 20%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+.snow-4 {
+    width: 56%;
+    height: 85px;
+    top: 0;
+    left: 22%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Base de la montaña - ocupa todo el ancho (queda por debajo de los picos) */
+.mountain-base {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: #1e3a28;
+    z-index: 5; /* ahora menor que illimani-massif */
+    clip-path: polygon(
+        0% 100%, 0% 30%, 8% 40%, 16% 20%, 
+        24% 35%, 32% 15%, 40% 30%, 48% 10%, 
+        56% 25%, 64% 5%, 72% 20%, 80% 0%, 
+        88% 15%, 96% 0%, 100% 10%, 100% 100%
+    );
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.mountain-base:hover {
+    background: #2a4a38;
+    filter: brightness(1.08);
+}
+
+/* Primer plano */
+.foreground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    background: #2d5a3d;
+    z-index: 8;
+    clip-path: polygon(
+        0% 100%, 0% 40%, 12% 60%, 24% 30%, 
+        36% 50%, 48% 20%, 60% 40%, 72% 10%, 
+        84% 30%, 96% 5%, 100% 20%, 100% 100%
+    );
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .peak-1 { height: 380px; left: -4%; }
+    .peak-2 { height: 460px; left: 20%; }
+    .peak-3 { height: 360px; left: 44%; }
+    .peak-4 { height: 320px; left: 68%; }
+    .snow-2 { height: 110px; }
+}
+@media (max-width: 480px) {
+    .peak-1 { height: 300px; left: -6%; width: 36%; }
+    .peak-2 { height: 360px; left: 18%; width: 36%; }
+    .peak-3 { height: 300px; left: 44%; width: 36%; }
+    .peak-4 { height: 260px; left: 70%; width: 36%; }
+    .snow-1,.snow-2,.snow-3,.snow-4 { height: 70px; }
+}

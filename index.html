@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nevado del Illimani</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="landscape">
+            <div class="sky">
+                <div class="sun-moon"></div>
+                <div class="stars" id="stars"></div>
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+            
+            <!-- Picos principales del Illimani - 4 MONTANAS TRIANGULARES SIN ESPACIOS -->
+            <div class="illimani-massif">
+                <div class="peak peak-1">
+                    <div class="snow-cap snow-1"></div>
+                </div>
+                <div class="peak peak-2">
+                    <div class="snow-cap snow-2"></div>
+                </div>
+                <div class="peak peak-3">
+                    <div class="snow-cap snow-3"></div>
+                </div>
+                <div class="peak peak-4">
+                    <div class="snow-cap snow-4"></div>
+                </div>
+            </div>
+            
+            <!-- Base de la montaña -->
+            <div class="mountain-base"></div>
+            
+            <!-- Primer plano -->
+            <div class="foreground"></div>
+        </div>
+    </div>
+
+    <script>
+        // Crear estrellas
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.width = Math.random() * 2 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 70 + '%';
+            star.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            if (Math.random() > 0.5) {
+                star.style.animation = `twinkle ${Math.random() * 4 + 2}s infinite alternate`;
+            }
+            
+            starsContainer.appendChild(star);
+        }
+
+        // Añadir CSS para el efecto de titileo
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes twinkle {
+                0% { opacity: 0.2; }
+                100% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
